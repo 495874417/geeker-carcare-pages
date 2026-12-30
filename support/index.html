@@ -34,7 +34,7 @@
     }
     nav a { color: var(--accent); text-decoration: none; font-weight: 700; }
     article {
-      padding: 32px;
+      padding: clamp(16px, 4vw, 32px);
       border: 1px solid var(--line);
       border-radius: 8px;
       background: var(--panel);
@@ -54,17 +54,6 @@
     p { margin: 0 0 14px; }
     ul { padding-left: 22px; }
     .muted { color: var(--muted); }
-    .contact {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin: 24px 0;
-    }
-    .contact div {
-      padding: 16px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-    }
     hr {
       border: 0;
       border-top: 1px solid var(--line);
@@ -75,61 +64,64 @@
       color: var(--muted);
       font-size: 14px;
     }
+    nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+    a { color: var(--accent); text-underline-offset: 0.2em; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    article { overflow-wrap: anywhere; }
+    section { scroll-margin-top: 20px; }
+    section:lang(zh-CN) { line-height: 1.85; }
+    section:lang(zh-CN) h1 { line-height: 1.28; }
   </style>
 </head>
 <body>
   <main>
-    <nav><a href="../">Geeker CarCare</a></nav>
+    <nav aria-label="Geeker CarCare">
+      <a href="../">Geeker CarCare</a>
+      <a href="#en" lang="en">English</a>
+      <a href="#zh-CN" lang="zh-CN">简体中文</a>
+      <a href="../privacy/">Privacy · 隐私</a>
+    </nav>
     <article>
-      <h1>Geeker CarCare Support</h1>
-      <p class="muted">Support and App Store review contact information.</p>
-
-      <div class="contact" aria-label="Contact details">
-        <div><strong>Company</strong><br>智子科技（三河）有限公司 / geeker tech</div>
-        <div><strong>Contact</strong><br>Owen</div>
-        <div><strong>Email</strong><br>support@geeker.net.cn</div>
-        <div><strong>Phone</strong><br>+86 15101059357</div>
-      </div>
-
-      <h2>What Geeker CarCare Does</h2>
-      <p>Geeker CarCare helps users track vehicles, maintenance records, fuel fill-ups, costs, reminders, and maintenance history.</p>
-
-      <h2>Support</h2>
-      <p>For help, bug reports, privacy questions, or App Store review communication, contact support@geeker.net.cn.</p>
-
-      <h2>Review Notes</h2>
-      <ul>
-        <li>No login is required.</li>
-        <li>iCloud sync and sharing use the user's Apple ID/iCloud account when enabled.</li>
-        <li>Camera access is optional and is used for VIN barcode scanning, vehicle photos, and receipt scanning.</li>
-        <li>Location, nearby shop search, CarPlay, advertising, tracking, and third-party analytics are not included in the first release.</li>
-      </ul>
-
+      <section id="en" lang="en">
+        <h1>Geeker CarCare Support</h1>
+        <p class="muted">For help, bug reports, privacy questions and App Store review inquiries, contact us by email or phone.</p>
+        <p>智子科技（三河）有限公司 / geeker tech</p>
+        <p>Owen · <a href="mailto:support@geeker.net.cn">support@geeker.net.cn</a> · <a href="tel:+8615101059357">+86 15101059357</a></p>
+        <p>Please include your CarCare version, device model, iOS or iPadOS version, steps to reproduce the issue and the message you saw. Remove personal details from screenshots. Keep passwords, VINs, receipt images and backup files out of your message.</p>
+        <h2>Getting started</h2>
+        <p>Add a vehicle by entering the make, model and year. You can log maintenance, fuel and costs without a separate CarCare account. Camera access is optional. Scanning a VIN starts an online lookup through NHTSA vPIC. Enter vehicle details manually to skip the lookup.</p>
+        <p>If a reminder is missing, check Notifications in CarCare Settings and the device’s notification settings for CarCare. If receipt recognition misses a value, check the lighting or enter the details manually.</p>
+        <h2>iCloud and shared vehicles</h2>
+        <p>For your own devices, check that you are signed in to the same Apple Account, have a network connection and have iCloud Sync enabled in CarCare Settings. Fully close and reopen the app after changing the sync setting. If records are missing, keep the original device and its data intact while you contact support.</p>
+        <p>If a shared vehicle is read-only, ask the owner to review your permissions. In 1.1.0, personal budgets and newly saved receipt images are separate from vehicle sharing. Expenses for a vehicle shared with you appear in your personal totals only if you include that vehicle.</p>
+        <h2>Recording expenses in 1.1.0</h2>
+        <p>Enter the amount and choose a category. For fuel, charging or maintenance, you can add details later. Check scanned line items, labor, discounts and the total before saving a service visit. If totals look different, check the selected vehicle, month, excluded budget categories and currency.</p>
+        <h2>Backups and imports in 1.1.0</h2>
+        <p>Open Settings, then “Data &amp; backups”. Choose “Save backup” and decide whether to include photos and receipts. Encryption is on by default. Store the password safely. You can also choose “Save in iCloud Keychain”.</p>
+        <p>To restore, choose “Restore from backup” and select your file. If CarCare cannot retrieve a previously saved password, check iCloud Keychain on the device that created the backup or enter the password manually. Support cannot reset it. If your original records are still available, you can create a new backup.</p>
+        <p>For a CSV file, choose “Import CSV”. Check column and vehicle matches, duplicates and any exchange rate in the preview before confirming. CSV files contain readable records and omit receipt images. Keep your original files until you have verified the result.</p>
+      </section>
       <hr>
-
-      <h1 lang="zh-CN">Geeker CarCare 支持</h1>
-      <p class="muted" lang="zh-CN">支持和 App Store 审核联系方式。</p>
-
-      <div class="contact" aria-label="联系方式" lang="zh-CN">
-        <div><strong>公司</strong><br>智子科技（三河）有限公司 / geeker tech</div>
-        <div><strong>联系人</strong><br>Owen</div>
-        <div><strong>邮箱</strong><br>support@geeker.net.cn</div>
-        <div><strong>手机</strong><br>+86 15101059357</div>
-      </div>
-
-      <h2 lang="zh-CN">Geeker CarCare 的用途</h2>
-      <p lang="zh-CN">Geeker CarCare 帮助用户记录车辆、保养、加油、费用、提醒和维修历史。</p>
-
-      <h2 lang="zh-CN">支持</h2>
-      <p lang="zh-CN">如需帮助、反馈问题、咨询隐私事项或进行 App Store 审核沟通，请联系 support@geeker.net.cn。</p>
-
-      <h2 lang="zh-CN">审核说明</h2>
-      <ul lang="zh-CN">
-        <li>应用无需登录。</li>
-        <li>iCloud 同步和共享功能在启用时使用用户自己的 Apple ID / iCloud 账户。</li>
-        <li>相机权限是可选的，用于 VIN 条码扫描、车辆照片和收据扫描。</li>
-        <li>首发版本不包含位置、附近店铺搜索、CarPlay、广告、追踪或第三方统计。</li>
-      </ul>
+      <section id="zh-CN" lang="zh-CN">
+        <h1>Geeker CarCare 支持</h1>
+        <p class="muted">如需使用帮助、反馈问题、咨询隐私事项或进行 App Store 审核沟通，请通过邮件或电话联系我们。</p>
+        <p>智子科技（三河）有限公司 / geeker tech</p>
+        <p>Owen · <a href="mailto:support@geeker.net.cn">support@geeker.net.cn</a> · <a href="tel:+8615101059357">+86 15101059357</a></p>
+        <p>反馈问题时，请提供 CarCare 版本、设备型号、iOS 或 iPadOS 版本、复现步骤和看到的提示。请遮住截图中的个人信息，避免发送密码、VIN、收据原图或备份文件。</p>
+        <h2>开始使用</h2>
+        <p>填写品牌、车型和年份即可添加车辆。记录保养、加油和费用无需单独注册 CarCare 账户。相机权限可选。扫描 VIN 后，应用会通过 NHTSA vPIC 自动联网查询车辆资料。如需跳过查询，请手动填写车辆信息。</p>
+        <p>如果没收到提醒，请检查应用内“设置”中的通知选项和设备系统中 CarCare 的通知权限。如果收据识别遗漏金额，请检查拍摄光线，或手动填写明细。</p>
+        <h2>iCloud 和共享车辆</h2>
+        <p>在自己的设备间同步时，请确认各设备登录同一个 Apple 账户、网络可用，且 CarCare 的“设置”中已开启“iCloud 同步”。更改开关后，请完全退出并重新打开应用。如果记录缺失，请保留原设备和其中的数据，再联系支持人员。</p>
+        <p>如果共享车辆为只读，请联系车主核对权限。在 1.1.0 中，个人预算和新保存的收据图片与车辆共享数据分开存放。别人共享给你的车辆费用，只有在你选择计入后才会出现在个人统计中。</p>
+        <h2>在 1.1.0 中记账</h2>
+        <p>输入金额并选择类别。加油、充电和保养可以先记费用，稍后再补明细。保存保养单前，请核对扫描得到的项目、工时费、优惠和实付总额。若统计结果与预期不同，请检查所选车辆、月份、预算排除类别和币种。</p>
+        <h2>在 1.1.0 中备份与导入</h2>
+        <p>打开“设置”中的“数据与备份”，选择“创建本地备份”，按需选择是否包含车辆照片和保养票据。备份默认加密，请妥善保管密码。你也可以选择“存入 iCloud 钥匙串”。</p>
+        <p>恢复时，选择“从备份恢复”并选取文件。如果应用未能读取此前保存的密码，请在创建备份的设备上检查 iCloud 钥匙串，或手动输入密码。客服无法重置备份密码。如果原记录还在，可以重新创建备份。</p>
+        <p>处理 CSV 文件时，请选择“导入 CSV”。确认前请预览并核对列对应关系、车辆匹配、重复记录及适用的汇率。CSV 内的记录可直接读取，不包含收据图片。核对导入结果后再处理原始文件。</p>
+      </section>
     </article>
     <footer>© 2026 geeker tech. All Rights Reserved.</footer>
   </main>

@@ -34,7 +34,7 @@
     }
     nav a { color: var(--accent); text-decoration: none; font-weight: 700; }
     article {
-      padding: 32px;
+      padding: clamp(16px, 4vw, 32px);
       border: 1px solid var(--line);
       border-radius: 8px;
       background: var(--panel);
@@ -64,87 +64,80 @@
       color: var(--muted);
       font-size: 14px;
     }
+    nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+    a { color: var(--accent); text-underline-offset: 0.2em; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    article { overflow-wrap: anywhere; }
+    section { scroll-margin-top: 20px; }
+    section:lang(zh-CN) { line-height: 1.85; }
+    section:lang(zh-CN) h1 { line-height: 1.28; }
   </style>
 </head>
 <body>
   <main>
-    <nav><a href="../">Geeker CarCare</a></nav>
+    <nav aria-label="Geeker CarCare">
+      <a href="../">Geeker CarCare</a>
+      <a href="#en" lang="en">English</a>
+      <a href="#zh-CN" lang="zh-CN">简体中文</a>
+      <a href="../support/">Support · 支持</a>
+    </nav>
     <article>
-      <h1>Geeker CarCare Privacy Policy</h1>
-      <p class="muted">Effective date: June 10, 2026</p>
-      <p>Company: 智子科技（三河）有限公司 / geeker tech</p>
-      <p>Contact: Owen, support@geeker.net.cn, +86 15101059357</p>
-
-      <h2>Overview</h2>
-      <p>Geeker CarCare is a personal vehicle maintenance and fuel tracking app. We design the app to keep user data local-first. The app does not include advertising SDKs, third-party analytics SDKs, user tracking, or location-based nearby shop features in the first release.</p>
-
-      <h2>Data You May Enter</h2>
-      <ul>
-        <li>Vehicle information, such as make, model, year, VIN, mileage, purchase information, and vehicle photos.</li>
-        <li>Maintenance records, such as service type, date, mileage, cost, shop name, notes, and receipt images.</li>
-        <li>Fuel records, such as date, mileage, volume, price per unit, total cost, and tank status.</li>
-        <li>App settings, such as language, theme, units, currency, notification settings, and iCloud sync preference.</li>
-      </ul>
-
-      <h2>Camera and OCR</h2>
-      <p>The app may request camera access only when you choose to scan a VIN barcode, take a vehicle photo, or scan a receipt. Receipt text recognition is processed on device using Apple's Vision framework. The app does not use camera access for tracking or advertising.</p>
-
-      <h2>iCloud and Sharing</h2>
-      <p>If iCloud sync is enabled, app data may be stored in the user's iCloud account through CloudKit. If you use sharing features, selected vehicle data may be shared with the people you invite through Apple's CloudKit sharing system.</p>
-
-      <h2>VIN Decoding</h2>
-      <p>If you choose to decode a VIN, the VIN is sent to the public NHTSA vPIC API to retrieve vehicle make, model, and year information. VIN decoding is optional.</p>
-
-      <h2>Notifications</h2>
-      <p>If you enable reminders, the app may schedule local notifications for vehicle maintenance or fuel-related reminders. Notification permission is requested only when you enable notification features.</p>
-
-      <h2>Data Not Collected For Tracking</h2>
-      <p>The app does not collect data for advertising or tracking. The app does not use App Tracking Transparency, advertising identifiers, third-party ad networks, or third-party analytics SDKs.</p>
-
-      <h2>Data Deletion</h2>
-      <p>You can delete vehicles and related records inside the app. If iCloud sync is enabled, deletion may sync through iCloud according to Apple's CloudKit behavior.</p>
-
-      <h2>Contact</h2>
-      <p>For privacy questions, contact support@geeker.net.cn.</p>
-
+      <section id="en" lang="en">
+        <h1>Geeker CarCare Privacy Policy</h1>
+        <p class="muted">The original policy took effect on June 10, 2026. This page covers versions 1.0 and 1.1.0. Sections marked 1.1.0 apply when you use that version.</p>
+        <p>智子科技（三河）有限公司 / geeker tech</p>
+        <p>Owen · <a href="mailto:support@geeker.net.cn">support@geeker.net.cn</a> · <a href="tel:+8615101059357">+86 15101059357</a></p>
+        <h2>Records on your device</h2>
+        <p>Geeker CarCare stores records on your device so you can manage your vehicles, review costs and schedule reminders. You can use the app without a separate CarCare account. The app uses no advertising or third-party analytics SDKs and does not track you across apps or websites.</p>
+        <p>You choose what to record. This can include vehicle details, VIN, mileage, purchase information, photos, service history, workshop names, receipts, notes, fuel quantities and prices. The app also stores preferences such as units, language, theme and reminders.</p>
+        <p>In 1.1.0, records can also include charging and other expenses, service line items, labor, discounts, deadlines, monthly budgets, budget changes, currency and exchange rates. These entries support reports, spending estimates and alerts.</p>
+        <h2>Camera, photos and VIN lookup</h2>
+        <p>Camera access is optional. You can use it to scan a VIN, take a vehicle photo or capture a receipt. You can also select images when the photo picker is available. Apple Vision recognizes receipt text on the device. In 1.1.0, you can review the draft before saving. Saved details and attachments may sync as described below.</p>
+        <p>Scanning a valid VIN when adding a vehicle starts an online lookup automatically. Tapping “Decode VIN” also sends the VIN to the US National Highway Traffic Safety Administration’s vPIC service to retrieve vehicle details. To skip this request, enter the make, model and year manually without scanning or decoding the VIN.</p>
+        <h2>iCloud and vehicle sharing</h2>
+        <p>The iCloud Sync setting is on by default. When available, Apple’s CloudKit can store and sync records and attachments through your iCloud account. To change this, open Settings in CarCare, change iCloud Sync, then fully close and reopen the app. Turning sync off does not erase existing iCloud copies.</p>
+        <p>When you share a vehicle through iCloud, invitees may see its details, photos, service and expense records, and notes. Check these fields before sharing. People with editing permission can change shared records. In 1.0, receipt images attached to service records may also be shared.</p>
+        <p>In 1.1.0, you can grant read-only or editing access. Personal budgets, their history and newly saved receipt images are stored separately from the vehicle share. They may sync through your own iCloud account. Receipt details saved as part of a shared service record remain visible to participants. The app attempts to move older receipt images for vehicles you own to private storage. Updating the app or ending a share cannot recall copies someone has already saved.</p>
+        <p>In 1.1.0, vehicles shared with you are excluded from your personal totals by default. If you include one, your account may retain monthly expense and budget totals after access ends. This summary excludes individual entries, VIN, notes and receipt images.</p>
+        <h2>Files, passwords and currency changes in 1.1.0</h2>
+        <p>A backup can contain your vehicles and records, preferences, budget history and monthly summaries. You can exclude photos and receipt images. Backup encryption is on by default. If you choose “Save in iCloud Keychain”, Apple’s Keychain can sync the password across your devices. When you open the backup, CarCare checks for a saved password. Support cannot reset a backup password.</p>
+        <p>CSV exports contain readable records such as vehicle identifiers, dates, amounts and workshop names. They exclude receipt images. Anyone with access to an unencrypted backup or CSV file may read its contents. Check the destination and recipients before saving or sending any file or report. Imported or restored records may sync with your other devices and, for shared records, with participants.</p>
+        <p>Changing the garage currency creates an encrypted copy on the device making the change. The app uses that copy and your password to check whether the change can be reversed.</p>
+        <h2>Widgets, reminders and deletion</h2>
+        <p>CarCare and its widget use a shared store on your device. Widgets and local notifications may display vehicle details or reminders, including budget alerts in 1.1.0. You can remove widgets and adjust notification previews in your device settings.</p>
+        <p>You can edit or delete vehicles and records you control. In 1.1.0, archiving keeps a vehicle’s records for later review. Use permanent deletion to remove it from the garage. Deletions may sync through iCloud. Manage previously exported files, saved passwords and copies outside CarCare separately.</p>
+        <h2>Contact</h2>
+        <p>For privacy questions or help with your data, contact Owen at <a href="mailto:support@geeker.net.cn">support@geeker.net.cn</a>. If you email us, we receive your email address and any content you send to help with your request. Please omit passwords, VINs, receipts and backup files.</p>
+      </section>
       <hr>
-
-      <h1 lang="zh-CN">Geeker CarCare 隐私政策</h1>
-      <p class="muted" lang="zh-CN">生效日期：2026 年 6 月 10 日</p>
-      <p lang="zh-CN">公司：智子科技（三河）有限公司 / geeker tech</p>
-      <p lang="zh-CN">联系人：Owen，support@geeker.net.cn，+86 15101059357</p>
-
-      <h2 lang="zh-CN">概述</h2>
-      <p lang="zh-CN">Geeker CarCare 是一款个人车辆保养和加油记录应用。应用采用本地优先设计。首发版本不包含广告 SDK、第三方统计 SDK、用户追踪或基于位置的附近店铺功能。</p>
-
-      <h2 lang="zh-CN">你可能输入的数据</h2>
-      <ul lang="zh-CN">
-        <li>车辆信息，例如品牌、车型、年份、VIN、里程、购买信息和车辆照片。</li>
-        <li>保养记录，例如服务类型、日期、里程、费用、店铺名称、备注和收据图片。</li>
-        <li>加油记录，例如日期、里程、加油量、单价、总费用和是否加满。</li>
-        <li>应用设置，例如语言、主题、单位、货币、通知设置和 iCloud 同步偏好。</li>
-      </ul>
-
-      <h2 lang="zh-CN">相机和 OCR</h2>
-      <p lang="zh-CN">应用只会在你选择扫描 VIN 条码、拍摄车辆照片或扫描收据时请求相机权限。收据文字识别使用 Apple Vision 框架在设备端处理。应用不会将相机权限用于追踪或广告。</p>
-
-      <h2 lang="zh-CN">iCloud 和共享</h2>
-      <p lang="zh-CN">如果你启用 iCloud 同步，应用数据可能会通过 CloudKit 存储在你的 iCloud 账户中。如果你使用共享功能，所选车辆数据可能会通过 Apple CloudKit 共享给你邀请的人。</p>
-
-      <h2 lang="zh-CN">VIN 解码</h2>
-      <p lang="zh-CN">如果你选择解码 VIN，VIN 会被发送到公开的 NHTSA vPIC API，以获取车辆品牌、车型和年份信息。VIN 解码是可选功能。</p>
-
-      <h2 lang="zh-CN">通知</h2>
-      <p lang="zh-CN">如果你启用提醒，应用可能会为车辆保养或加油相关事项安排本地通知。通知权限只会在你启用通知功能时请求。</p>
-
-      <h2 lang="zh-CN">不用于追踪的数据</h2>
-      <p lang="zh-CN">应用不会为了广告或追踪收集数据。应用不使用 App Tracking Transparency、广告标识符、第三方广告网络或第三方统计 SDK。</p>
-
-      <h2 lang="zh-CN">数据删除</h2>
-      <p lang="zh-CN">你可以在应用内删除车辆及相关记录。如果启用了 iCloud 同步，删除操作可能会根据 Apple CloudKit 的机制同步到 iCloud。</p>
-
-      <h2 lang="zh-CN">联系方式</h2>
-      <p lang="zh-CN">如有隐私问题，请联系 support@geeker.net.cn。</p>
+      <section id="zh-CN" lang="zh-CN">
+        <h1>Geeker CarCare 隐私政策</h1>
+        <p class="muted">原政策于 2026 年 6 月 10 日生效。本页涵盖 1.0 和 1.1.0 两个版本，标明 1.1.0 的说明适用于你使用该版本时的相关功能。</p>
+        <p>智子科技（三河）有限公司 / geeker tech</p>
+        <p>Owen · <a href="mailto:support@geeker.net.cn">support@geeker.net.cn</a> · <a href="tel:+8615101059357">+86 15101059357</a></p>
+        <h2>设备上的记录</h2>
+        <p>Geeker CarCare 在设备上保存记录，用于管理车辆、核对开销和安排提醒。使用应用无需单独注册 CarCare 账户。应用不使用广告或第三方统计 SDK，也不跨应用或网站追踪你。</p>
+        <p>你可以自行选择记录哪些信息，包括车辆资料、车辆识别代号（VIN）、里程、购车信息、照片、保养历史、维修店名称、收据、备注、加油量和价格。应用还会保存单位、语言、主题和提醒等偏好设置。</p>
+        <p>在 1.1.0 中，记录还可以包含充电和其他支出、保养明细、工时费、优惠、到期事项、月度预算、预算调整历史、币种及汇率。应用会用这些数据生成报告、估算支出并提供提醒。</p>
+        <h2>相机、照片和 VIN 查询</h2>
+        <p>相机权限可选。你可以使用相机扫描 VIN、拍摄车辆照片或收据，也可以在提供照片选择器时选取图片。应用使用 Apple Vision 在设备上识别收据文字。在 1.1.0 中，你可以先核对草稿再保存。保存的明细和附件可能会按下文说明同步。</p>
+        <p>添加车辆时，扫描出有效 VIN 后，应用会自动发起联网查询。点按“解码VIN”也会将 VIN 发送到美国国家公路交通安全管理局（NHTSA）的 vPIC 服务，以获取车辆资料。如需跳过联网查询，可手动填写品牌、车型和年份，跳过 VIN 扫描和解码。</p>
+        <h2>iCloud 与车辆共享</h2>
+        <p>“iCloud 同步”默认开启。iCloud 可用时，应用可以通过 Apple 的 CloudKit 将记录和附件存储在你的 iCloud 账户中，并在设备间同步。如需更改，请打开应用内的“设置”，调整“iCloud 同步”开关，然后完全退出并重新打开应用。关闭同步不会删除 iCloud 中已有的副本。</p>
+        <p>通过 iCloud 共享车辆后，受邀人可能看到车辆资料、照片、保养和费用记录及备注。请在共享前核对这些内容。具有编辑权限的成员可以更改共享记录。在 1.0 中，附在保养记录上的收据图片也可能随车共享。</p>
+        <p>在 1.1.0 中，你可以授予只读或编辑权限。个人预算、预算历史和新保存的收据图片与车辆共享数据分开存放，可通过你自己的 iCloud 账户同步。写入共享保养记录的收据明细仍对成员可见。应用会尝试将名下车辆的旧收据图片移入私有存储。升级应用或停止共享无法收回他人已保存的副本。</p>
+        <p>在 1.1.0 中，别人共享给你的车辆默认不计入个人统计。若你选择计入，访问权限结束后，你的账户仍可能保留按月汇总的支出和计入预算的金额。汇总不包含单笔明细、VIN、备注或收据图片。</p>
+        <h2>1.1.0 的文件、密码与币种变更</h2>
+        <p>备份可以包含你的车辆和记录、偏好设置、预算历史及月度汇总。你可以选择排除车辆照片和收据图片。备份默认加密。如选择“存入 iCloud 钥匙串”，Apple 钥匙串可以在你的设备间同步密码。打开备份时，应用会查找已保存的密码。客服无法重置备份密码。</p>
+        <p>CSV 导出文件包含车辆标识、日期、金额和维修店名称等可读记录，不含收据图片。能访问未加密备份或 CSV 文件的人都可能读到其中的内容。保存或发送文件和报告前，请核对保存位置和接收人。导入或恢复的记录可能同步到其他设备，涉及共享记录的更改也可能同步给成员。</p>
+        <p>更换车库记账币种时，应用会在执行操作的设备上创建加密副本。撤销换币时，应用会结合该副本和密码检查是否可以还原。</p>
+        <h2>小组件、提醒与删除</h2>
+        <p>CarCare 与小组件共用设备上的数据存储。小组件和本地通知可能显示车辆资料或提醒，1.1.0 还支持预算提醒。你可以移除小组件，也可以在系统设置中调整通知预览。</p>
+        <p>你可以编辑或删除有权管理的车辆和记录。在 1.1.0 中，归档会保留车辆记录，供日后查阅。如需从车库移除车辆，请选择永久删除。删除操作可能通过 iCloud 同步。此前导出的文件、已保存的密码和应用外的副本需要分别管理。</p>
+        <h2>联系方式</h2>
+        <p>如有隐私问题或需要数据管理方面的帮助，请发邮件给 Owen，邮箱为 <a href="mailto:support@geeker.net.cn">support@geeker.net.cn</a>。我们会收到你的邮箱地址和你发送的内容，用于处理请求。请勿发送密码、VIN、收据或备份文件。</p>
+      </section>
     </article>
     <footer>© 2026 geeker tech. All Rights Reserved.</footer>
   </main>
